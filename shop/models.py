@@ -1,0 +1,22 @@
+from django.db import models
+
+# Create your models here.
+class Categories(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+    image= models.ImageField(upload_to ='categories')
+    def __str__(self):
+        return self.name
+
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+    image= models.ImageField(upload_to ='products')
+    stock = models.IntegerField()
+    price = models.IntegerField()
+    available = models.BooleanField(default=True)
+    category = models.ForeignKey(Categories,on_delete=models.CASCADE,related_name='products')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    def __str__(self):
+        return self.name

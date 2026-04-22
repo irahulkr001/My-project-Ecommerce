@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header %}
+ <div class="hero-wrap hero-bread" style="background-image: url('{% static 'images/bg_1.jpg' %}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> <span>PaymentSuccess</span></p>
+            <h1 class="mb-0 bread">PaymentSuccess</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+<div class="container w-25 text-center p-3 mt-3"> <i class="fa-regular fa-circle-check text-success"></i>
+    <h3>Payment Successfull</h3>
+    <p>Thank you for your order</p>
+    <a href="{% url 'shop:home' %}">Go to Home</a>
+</div>
+{% endblock %}

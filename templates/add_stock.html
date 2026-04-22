@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header %}
+ <div class="hero-wrap hero-bread" style="background-image: url('{% static 'images/bg_1.jpg' %}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="{% url 'shop:home' %}">Home</a></span> <span>Add Stock</span></p>
+            <h1 class="mb-0 bread">Add Stock</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+{% load crispy_forms_tags %}
+<div class="container text-center shadow mt-5 p-5 w-75">
+    <h2 class="fw-bold">Add Stock</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" class="mb-3 btn btn-success">
+
+    </form>
+
+</div>
+{% endblock %}

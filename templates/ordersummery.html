@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header %}
+
+ <div class="hero-wrap hero-bread" style="background-image: url('{% static 'images/bg_1.jpg' %}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="{% url 'shop:home' %}">Home</a></span> <span>Order Summery</span></p>
+            <h1 class="mb-0 bread">Order summery</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+{% for i in orders %}
+<div class="container mt-4 p-3 border border-2 shadow mb-5">
+
+
+    <p><b>Order ID: </b>{{i.order_ID}}</p>
+    <p><b>Order Amount: </b>{{i.order_amount}}</p>
+     <p><b>Order Date: </b>{{i.order_date}}</p>
+
+
+
+    {% for j in i.items.all %}
+        <div class="card mb-3" style="max-width: 100%;">
+  <div class="row g-0">
+    <div class="col-md-4 text-center">
+      <img src="{{j.product.image.url}}" class=" rounded-start" height="150px" width="200px" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <p><b>Product Name: </b>{{j.product.name}}</p>
+          <p><b>Product Price: </b>{{j.product.price}}</p>
+          <p><b>Quantity: </b>{{j.quantity}}</p>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        {% endfor %}
+    {% endfor %}
+</div>
+
+{% endblock %}
